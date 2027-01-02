@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\src\Modules\WorkItem\JTL.Module.WorkItem\JTL.Module.WorkItem.csproj" />
+    <ProjectReference Include="..\..\..\..\src\Modules\User\JTL.Module.UserContact\JTL.Module.UserContact.csproj" />
   </ItemGroup>
 
 </Project>

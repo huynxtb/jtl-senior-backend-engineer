@@ -20,4 +20,8 @@
     <ProjectReference Include="..\..\User\JTL.Module.UserContact\JTL.Module.UserContact.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="JTL.Module.WorkItem.Tests" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,32 @@
+@host = http://localhost:5201
+
+### Create user
+# @name createUser
+POST {{host}}/users
+Content-Type: application/json
+
+{
+  "userName": "alice1"
+}
+
+### Get user by id
+GET {{host}}/users/{{createUser.response.body.id}}
+
+### Duplicate username
+POST {{host}}/users
+Content-Type: application/json
+
+{
+  "userName": "alice1"
+}
+
+### Invalid username
+POST {{host}}/users
+Content-Type: application/json
+
+{
+  "userName": "ab@#"
+}
+
+### Missing user
+GET {{host}}/users/00000000-0000-0000-0000-000000000001

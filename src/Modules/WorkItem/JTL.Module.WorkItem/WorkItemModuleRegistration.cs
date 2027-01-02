@@ -1,3 +1,5 @@
+using JTL.Module.WorkItem.Application.Queries;
+using JTL.Module.WorkItem.Domain;
 using JTL.Module.WorkItem.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,6 +12,9 @@ public static class WorkItemModuleRegistration
     {
         services.AddDbContext<WorkItemDbContext>(options =>
             options.UseInMemoryDatabase("WorkItem"));
+
+        services.AddScoped<IWorkItemRepository, WorkItemRepository>();
+        services.AddScoped<IWorkItemReadStore, WorkItemReadStore>();
 
         return services;
     }

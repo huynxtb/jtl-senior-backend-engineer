@@ -1,0 +1,42 @@
+@host = http://localhost:5201
+@assigneeId = {{createUser.response.body.id}}
+
+### Create user (assignee)
+# @name createUser
+POST {{host}}/users
+Content-Type: application/json
+
+{
+  "userName": "alice1"
+}
+
+### Create work item
+# @name createWorkItem
+POST {{host}}/work-items
+Content-Type: application/json
+
+{
+  "name": "Fix login",
+  "assigneeId": "{{assigneeId}}"
+}
+
+### List work items by assignee
+GET {{host}}/work-items?assigneeId={{assigneeId}}
+
+### Missing assignee
+POST {{host}}/work-items
+Content-Type: application/json
+
+{
+  "name": "Fix login",
+  "assigneeId": "00000000-0000-0000-0000-000000000001"
+}
+
+### Missing required fields
+POST {{host}}/work-items
+Content-Type: application/json
+
+{
+  "name": "",
+  "assigneeId": "00000000-0000-0000-0000-000000000000"
+}
