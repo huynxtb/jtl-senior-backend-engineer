@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/dotnet-format.ps1",
+        "timeout": 90
+      }
+    ]
+  }
+}
